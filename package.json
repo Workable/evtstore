@@ -1,6 +1,6 @@
 {
   "name": "@workable/evtstore",
-  "version": "12.0.5",
+  "version": "12.0.6",
   "description": "Event Sourcing with Node.JS",
   "types": "index.d.ts",
   "main": "index.js",
