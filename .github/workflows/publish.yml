@@ -16,12 +16,13 @@ on:
 jobs:
   publish-npm:
     runs-on: ubuntu-latest
+    environment: master-workable-build
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - uses: actions/setup-node@v4
         with:
@@ -43,14 +44,13 @@ jobs:
       - name: Bump version and push
         env:
           VERSION_TYPE: ${{ inputs.version_type }}
-          REMOTE_REPO: 'https://${{ secrets.SRE_TOOLS_GIT_ROBOT_TOKEN }}@github.com/${{ github.repository }}.git'
         run: |
-          git config user.name "sre-tools-git-robot"
-          git config user.email "sre-tools-git-robot@workable.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "chore: clean up before version bump" || echo "No changes to commit"
           npm version $VERSION_TYPE -m "chore: bump version to %s"
-          git push $REMOTE_REPO master --follow-tags
+          git push origin master --follow-tags
 
       - name: Publish
         run: npm publish --registry $NODE_ARTIFACTORY_REGISTRY
