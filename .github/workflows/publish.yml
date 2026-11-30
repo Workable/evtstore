@@ -16,6 +16,7 @@ on:
 jobs:
   publish-npm:
     runs-on: ubuntu-latest
+    environment: master-workable-build
     permissions:
       contents: write
     steps:
